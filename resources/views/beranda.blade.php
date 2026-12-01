@@ -87,10 +87,12 @@
             </div>
         </div>
 
+        {{-- Footer identitas disembunyikan sementara. Hapus tanda komentar ini untuk menampilkannya lagi.
         <footer>
             <span>Dibuat oleh <b>Gatan</b> — NIM 231011401832 — 07TPLP015 Teknik Informatika</span>
             <span>Repositori: <a href="https://github.com/naiveexe/gatan-laravel" target="_blank">github.com/naiveexe/gatan-laravel</a></span>
         </footer>
+        --}}
     </div>
 </body>
 </html>
