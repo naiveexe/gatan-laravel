@@ -1,6 +1,6 @@
 =====================================================================
   CARA MENJALANKAN PROYEK GABUNGAN - PEMROGRAMAN WEB 2
-  (Semua latihan & tugas Pertemuan 13 - 16 dalam satu proyek)
+  (Semua latihan & tugas Pertemuan 13 - 17 dalam satu proyek)
 =====================================================================
 
 MENJALANKAN SERVER
@@ -79,6 +79,22 @@ MENJALANKAN SERVER
 
 PENGUJIAN OTOMATIS (di folder gatan-laravel):
   php artisan test
+
+
+=====================================================================
+ PERTEMUAN 17 - LAPORAN (PDF, EXCEL/CSV, CETAK)
+=====================================================================
+[LATIHAN] Laporan Kas Himpunan Mahasiswa
+  http://127.0.0.1:8000/laporan
+  http://127.0.0.1:8000/laporan?kategori=Pengeluaran   -> filter
+  http://127.0.0.1:8000/laporan/pdf?kategori=Semua&mode=stream   -> preview PDF
+  http://127.0.0.1:8000/laporan/excel?kategori=Semua   -> unduh CSV
+
+[TUGAS] Laporan Stok Buku E-Perpustakaan
+  http://127.0.0.1:8000/perpus/laporan
+  http://127.0.0.1:8000/perpus/laporan?status=Habis    -> filter
+  http://127.0.0.1:8000/perpus/laporan/pdf?status=Semua&mode=stream -> preview PDF
+  http://127.0.0.1:8000/perpus/laporan/excel?status=Semua -> unduh CSV
 
 
 =====================================================================

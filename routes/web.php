@@ -7,6 +7,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\LaporanBukuController;
 
 // Halaman utama: menu semua pertemuan
 Route::get('/', function () {
@@ -90,6 +92,15 @@ Route::prefix('perpus')->group(function () {
         Route::get('/{id}', [PeminjamanController::class, 'detail']);
         Route::post('/{id}/pinjam', [PeminjamanController::class, 'prosesPinjam']);
     });
+
+    /*
+    | PERTEMUAN 17 - Tugas: Laporan Stok Buku (Filter, Print, Export PDF & Excel)
+    */
+    Route::prefix('laporan')->group(function () {
+        Route::get('/', [LaporanBukuController::class, 'index']);
+        Route::get('/pdf', [LaporanBukuController::class, 'exportPdf']);
+        Route::get('/excel', [LaporanBukuController::class, 'exportExcel']);
+    });
 });
 
 /*
@@ -109,4 +120,15 @@ Route::get('/client-mahasiswa', function () {
 Route::prefix('uji-nilai')->group(function () {
     Route::get('/', [NilaiAkademikController::class, 'index']);
     Route::get('/hitung/{nim}', [NilaiAkademikController::class, 'hitungIp']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| PERTEMUAN 17 - Latihan: Laporan Kas Himpunan Mahasiswa
+|--------------------------------------------------------------------------
+*/
+Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });

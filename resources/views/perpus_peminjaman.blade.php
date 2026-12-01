@@ -59,6 +59,7 @@
 
         <p class="nav">
             <a href="{{ url('/perpus/katalog-api') }}">Kelola Katalog Buku (API)</a> |
+            <a href="{{ url('/perpus/laporan') }}">Laporan Stok Buku</a> |
             <b>Uji Error 404:</b> <a href="{{ url('/perpus/peminjaman/99999') }}">Buka buku dengan ID palsu (99999)</a>
         </p>
     </div>

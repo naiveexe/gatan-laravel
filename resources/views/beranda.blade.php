@@ -29,7 +29,7 @@
 <body>
     <div class="container">
         <h1>Pemrograman Web 2 — Kumpulan Latihan & Tugas</h1>
-        <p class="subjudul">Proyek Laravel gabungan Pertemuan 13 – 16 (MVC, Autentikasi, RESTful API, Testing & Debugging)</p>
+        <p class="subjudul">Proyek Laravel gabungan Pertemuan 13 – 17 (MVC, Autentikasi, RESTful API, Testing & Debugging, Laporan)</p>
 
         <div class="grid">
             <div class="card">
@@ -65,6 +65,15 @@
                 <ul>
                     <li><span class="label latihan">Latihan</span><a href="{{ url('/uji-nilai') }}">Kalkulator IP Mahasiswa</a></li>
                     <li><span class="label tugas">Tugas</span><a href="{{ url('/perpus/peminjaman') }}">Peminjaman Buku E-Perpustakaan</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Pertemuan 17</h2>
+                <div class="topik">Laporan: Export PDF, Excel (CSV) & Cetak</div>
+                <ul>
+                    <li><span class="label latihan">Latihan</span><a href="{{ url('/laporan') }}">Laporan Kas Himpunan Mahasiswa</a></li>
+                    <li><span class="label tugas">Tugas</span><a href="{{ url('/perpus/laporan') }}">Laporan Stok Buku E-Perpustakaan</a></li>
                 </ul>
             </div>
         </div>

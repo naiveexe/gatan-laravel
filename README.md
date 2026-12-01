@@ -1,6 +1,6 @@
 # gatan-laravel
 
-Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 16) yang digabung menjadi satu proyek Laravel.
+Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 17) yang digabung menjadi satu proyek Laravel.
 
 ## Deskripsi Singkat
 
@@ -10,8 +10,9 @@ Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 1
 | 14 | Autentikasi & Otorisasi | Portal Akademik Multi-Role (`/register`, `/login`) | Login & Hak Akses E-Perpustakaan (`/perpus/register`, `/perpus/login`) |
 | 15 | RESTful API | Portal Konsumen API Mahasiswa (`/client-mahasiswa`, `/api/mahasiswa`) | Katalog Buku E-Perpustakaan (`/perpus/katalog-api`, `/api/buku`) |
 | 16 | Pengujian & Debugging | Kalkulator IP Mahasiswa (`/uji-nilai`) | Peminjaman Buku E-Perpustakaan (`/perpus/peminjaman`) |
+| 17 | Laporan (PDF, Excel/CSV, Cetak) | Laporan Kas Himpunan Mahasiswa (`/laporan`) | Laporan Stok Buku E-Perpustakaan (`/perpus/laporan`) |
 
-Fitur utama: arsitektur MVC, registrasi & login dengan role (middleware `CekRole`), RESTful API CRUD berformat JSON, error handling (`try-catch`, `Log`, halaman 404 kustom), serta pengujian otomatis (`php artisan test`).
+Fitur utama: arsitektur MVC, registrasi & login dengan role (middleware `CekRole`), RESTful API CRUD berformat JSON, error handling (`try-catch`, `Log`, halaman 404 kustom), pengujian otomatis (`php artisan test`), serta laporan Export PDF (DomPDF), Excel/CSV, dan Cetak Langsung.
 
 ## Pembuat
 
