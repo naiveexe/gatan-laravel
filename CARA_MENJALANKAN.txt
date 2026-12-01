@@ -1,0 +1,88 @@
+=====================================================================
+  CARA MENJALANKAN PROYEK GABUNGAN - PEMROGRAMAN WEB 2
+  (Semua latihan & tugas Pertemuan 13 - 16 dalam satu proyek)
+=====================================================================
+
+MENJALANKAN SERVER
+1. Buka Laragon, klik tombol "Terminal".
+2. Ketik:
+   cd "C:\laragon\www\pemrograman web 2\gatan-laravel"
+   php artisan serve
+3. Buka browser:  http://127.0.0.1:8000
+   (Halaman utama berisi menu ke semua latihan & tugas)
+4. Untuk mematikan server: tekan Ctrl + C di terminal.
+
+
+=====================================================================
+ PERTEMUAN 13 - MVC
+=====================================================================
+[LATIHAN] Katalog Mata Kuliah
+  http://127.0.0.1:8000/matakuliah
+  http://127.0.0.1:8000/matakuliah/IF305           -> detail
+  http://127.0.0.1:8000/matakuliah/IF999           -> uji 404
+
+[TUGAS] Direktori & Inventaris Laboratorium
+  http://127.0.0.1:8000/laboratorium
+  http://127.0.0.1:8000/laboratorium/status/Tersedia
+  http://127.0.0.1:8000/laboratorium/status/Maintenance
+  http://127.0.0.1:8000/laboratorium/detail/LAB01  -> detail
+
+
+=====================================================================
+ PERTEMUAN 14 - AUTENTIKASI & OTORISASI
+=====================================================================
+[LATIHAN] Portal Akademik Multi-Role (role: admin / mahasiswa)
+  http://127.0.0.1:8000/register
+  http://127.0.0.1:8000/login
+  http://127.0.0.1:8000/dashboard                  -> harus login
+  http://127.0.0.1:8000/panel-admin                -> khusus admin
+  http://127.0.0.1:8000/krs-mahasiswa              -> khusus mahasiswa
+
+[TUGAS] Login & Hak Akses E-Perpustakaan (role: pustakawan / anggota)
+  http://127.0.0.1:8000/perpus/register
+  http://127.0.0.1:8000/perpus/login
+  http://127.0.0.1:8000/perpus/dashboard           -> harus login
+  http://127.0.0.1:8000/perpus/kelola-buku         -> khusus pustakawan
+  http://127.0.0.1:8000/perpus/pinjam-buku         -> khusus anggota
+
+  Catatan: akun latihan & tugas memakai tabel users yang sama,
+  jadi gunakan email yang berbeda untuk tiap akun.
+
+
+=====================================================================
+ PERTEMUAN 15 - RESTFUL API
+=====================================================================
+[LATIHAN] RESTful API Mahasiswa
+  http://127.0.0.1:8000/client-mahasiswa           -> halaman web
+  http://127.0.0.1:8000/api/mahasiswa              -> data JSON
+  http://127.0.0.1:8000/api/mahasiswa/1            -> detail JSON
+
+[TUGAS] RESTful API Katalog Buku
+  http://127.0.0.1:8000/perpus/katalog-api         -> halaman web
+  http://127.0.0.1:8000/api/buku                   -> data JSON
+  http://127.0.0.1:8000/api/buku/1                 -> detail JSON
+
+
+=====================================================================
+ PERTEMUAN 16 - TESTING & DEBUGGING
+=====================================================================
+[LATIHAN] Kalkulator IP Mahasiswa
+  http://127.0.0.1:8000/uji-nilai
+  http://127.0.0.1:8000/uji-nilai/hitung/2410114001 -> IP normal
+  http://127.0.0.1:8000/uji-nilai/hitung/2410114003 -> try-catch (SKS 0)
+  http://127.0.0.1:8000/uji-nilai/hitung/99999999   -> uji 404
+
+[TUGAS] Peminjaman Buku E-Perpustakaan
+  http://127.0.0.1:8000/perpus/peminjaman
+  (Tambahkan buku dulu lewat /perpus/katalog-api kalau tabel masih kosong)
+  http://127.0.0.1:8000/perpus/peminjaman/99999    -> uji 404
+
+PENGUJIAN OTOMATIS (di folder gatan-laravel):
+  php artisan test
+
+
+=====================================================================
+ PERINTAH TAMBAHAN
+=====================================================================
+  php artisan route:list --except-vendor   -> lihat semua URL
+  php artisan migrate:fresh                -> kosongkan & buat ulang database
