@@ -1,6 +1,6 @@
 # gatan-laravel
 
-Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 17) yang digabung menjadi satu proyek Laravel.
+Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 19) yang digabung menjadi satu proyek Laravel.
 
 ## Deskripsi Singkat
 
@@ -11,8 +11,10 @@ Kumpulan latihan dan tugas mata kuliah **Pemrograman Web 2** (Pertemuan 13 – 1
 | 15 | RESTful API | Portal Konsumen API Mahasiswa (`/client-mahasiswa`, `/api/mahasiswa`) | Katalog Buku E-Perpustakaan (`/perpus/katalog-api`, `/api/buku`) |
 | 16 | Pengujian & Debugging | Kalkulator IP Mahasiswa (`/uji-nilai`) | Peminjaman Buku E-Perpustakaan (`/perpus/peminjaman`) |
 | 17 | Laporan (PDF, Excel/CSV, Cetak) | Laporan Kas Himpunan Mahasiswa (`/laporan`) | Laporan Stok Buku E-Perpustakaan (`/perpus/laporan`) |
+| 18 | Version Control (Git & GitHub) | Pengelolaan repositori ini | Branching, merging, dan push ke GitHub |
+| 19 | Keamanan Web (XSS & SQL Injection) | Lab Keamanan (`/lab-keamanan`) | Audit keamanan proyek + pencarian aman (`/perpus/peminjaman?q=...`) |
 
-Fitur utama: arsitektur MVC, registrasi & login dengan role (middleware `CekRole`), RESTful API CRUD berformat JSON, error handling (`try-catch`, `Log`, halaman 404 kustom), pengujian otomatis (`php artisan test`), serta laporan Export PDF (DomPDF), Excel/CSV, dan Cetak Langsung.
+Fitur utama: arsitektur MVC, registrasi & login dengan role (middleware `CekRole`), RESTful API CRUD berformat JSON, error handling (`try-catch`, `Log`, halaman 404 kustom), pengujian otomatis (`php artisan test`), laporan Export PDF (DomPDF), Excel/CSV, dan Cetak Langsung, serta perlindungan keamanan web (anti-XSS dan anti-SQL Injection).
 
 ## Pembuat
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\NilaiAkademikController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanBukuController;
+use App\Http\Controllers\KeamananController;
 
 // Halaman utama: menu semua pertemuan
 Route::get('/', function () {
@@ -131,4 +132,14 @@ Route::prefix('laporan')->group(function () {
     Route::get('/', [LaporanController::class, 'index']);
     Route::get('/pdf', [LaporanController::class, 'exportPdf']);
     Route::get('/excel', [LaporanController::class, 'exportExcel']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| PERTEMUAN 19 - Latihan: Laboratorium Pengujian Keamanan Web (XSS & SQLi)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });

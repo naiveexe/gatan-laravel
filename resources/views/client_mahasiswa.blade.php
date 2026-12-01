@@ -58,6 +58,13 @@
     <script>
         const API_URL = '/api/mahasiswa';
 
+        // [AUDIT KEAMANAN P19] Escape teks dari API sebelum dimasukkan ke innerHTML (mencegah Stored XSS)
+        function esc(teks) {
+            const div = document.createElement('div');
+            div.innerText = teks;
+            return div.innerHTML;
+        }
+
         function tampilkanPesan(teks, sukses = true) {
             const box = document.getElementById('kotakPesan');
             box.style.display = 'block';
@@ -79,12 +86,12 @@
             json.data.forEach(mhs => {
                 tbody.innerHTML += `
                     <tr>
-                        <td>${mhs.nim}</td>
-                        <td>${mhs.nama}</td>
-                        <td>${mhs.jurusan}</td>
-                        <td>${mhs.ipk}</td>
+                        <td>${esc(mhs.nim)}</td>
+                        <td>${esc(mhs.nama)}</td>
+                        <td>${esc(mhs.jurusan)}</td>
+                        <td>${esc(mhs.ipk)}</td>
                         <td>
-                            <button class="btn-hapus" onclick="hapusViaApi(${mhs.id})">Hapus (DELETE)</button>
+                            <button class="btn-hapus" onclick="hapusViaApi(${Number(mhs.id)})">Hapus (DELETE)</button>
                         </td>
                     </tr>
                 `;

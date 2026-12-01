@@ -9,12 +9,35 @@ use Illuminate\Support\Facades\Log;
 class PeminjamanController extends Controller
 {
     // Halaman utama: daftar buku yang dapat dipinjam
-    public function index()
+    // [AUDIT KEAMANAN P19] Pencarian anti-SQL Injection (Eloquent binding) + whitelist kolom urut
+    public function index(Request $request)
     {
-        $bukus = Buku::orderBy('id', 'asc')->get();
+        $request->validate([
+            'q'    => 'nullable|string|max:100',
+            'sort' => 'nullable|string|max:50',
+        ]);
+
+        $kolomDiizinkan = ['kode_buku', 'judul_buku', 'penulis', 'stok'];
+        $sortInput = $request->query('sort', 'kode_buku');
+        $sort = in_array($sortInput, $kolomDiizinkan, true) ? $sortInput : 'kode_buku';
+
+        $keyword = $request->query('q');
+        $query = Buku::query();
+
+        if (!empty($keyword)) {
+            $query->where(function ($sub) use ($keyword) {
+                $sub->where('kode_buku', 'like', '%' . $keyword . '%')
+                    ->orWhere('judul_buku', 'like', '%' . $keyword . '%')
+                    ->orWhere('penulis', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        $bukus = $query->orderBy($sort, 'asc')->get();
 
         return view('perpus_peminjaman', [
-            'bukus' => $bukus
+            'bukus' => $bukus,
+            'keyword' => $keyword,
+            'sort' => $sort
         ]);
     }
 

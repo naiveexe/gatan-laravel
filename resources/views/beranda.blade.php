@@ -29,7 +29,7 @@
 <body>
     <div class="container">
         <h1>Pemrograman Web 2 — Kumpulan Latihan & Tugas</h1>
-        <p class="subjudul">Proyek Laravel gabungan Pertemuan 13 – 17 (MVC, Autentikasi, RESTful API, Testing & Debugging, Laporan)</p>
+        <p class="subjudul">Proyek Laravel gabungan Pertemuan 13 – 19 (MVC, Autentikasi, RESTful API, Testing, Laporan, Git, Keamanan Web)</p>
 
         <div class="grid">
             <div class="card">
@@ -74,6 +74,15 @@
                 <ul>
                     <li><span class="label latihan">Latihan</span><a href="{{ url('/laporan') }}">Laporan Kas Himpunan Mahasiswa</a></li>
                     <li><span class="label tugas">Tugas</span><a href="{{ url('/perpus/laporan') }}">Laporan Stok Buku E-Perpustakaan</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Pertemuan 19</h2>
+                <div class="topik">Keamanan Web: XSS & SQL Injection</div>
+                <ul>
+                    <li><span class="label latihan">Latihan</span><a href="{{ url('/lab-keamanan') }}">Laboratorium Uji Keamanan Web</a></li>
+                    <li><span class="label tugas">Tugas</span><a href="{{ url('/perpus/peminjaman') }}">Audit: Pencarian Buku Anti-SQLi & Anti-XSS</a></li>
                 </ul>
             </div>
         </div>

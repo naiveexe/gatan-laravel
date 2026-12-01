@@ -14,12 +14,32 @@
         .btn-debug { background: #8e44ad; }
         .stok-habis { color: #e74c3c; font-weight: bold; }
         .nav { margin-top: 20px; font-size: 14px; }
+        .cari { display: flex; gap: 8px; margin-top: 10px; }
+        .cari input, .cari select { padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        .cari input { flex: 1; }
+        .cari button { background: #2c3e50; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
     <div class="container">
         <h2>Sistem Peminjaman Buku E-Perpustakaan</h2>
         <p>Pilih buku yang ingin dipinjam. Data buku diambil dari tabel <b>bukus</b> (dikelola lewat halaman Katalog API).</p>
+
+        <!-- [AUDIT KEAMANAN P19] Form pencarian aman: nilai input dicetak dengan Blade escaping agar anti-XSS -->
+        <form method="GET" action="{{ url('/perpus/peminjaman') }}" class="cari">
+            <input type="text" name="q" value="{{ $keyword }}" placeholder="Cari kode / judul / penulis buku">
+            <select name="sort">
+                <option value="kode_buku" {{ $sort === 'kode_buku' ? 'selected' : '' }}>Urutkan: Kode</option>
+                <option value="judul_buku" {{ $sort === 'judul_buku' ? 'selected' : '' }}>Urutkan: Judul</option>
+                <option value="penulis" {{ $sort === 'penulis' ? 'selected' : '' }}>Urutkan: Penulis</option>
+                <option value="stok" {{ $sort === 'stok' ? 'selected' : '' }}>Urutkan: Stok</option>
+            </select>
+            <button type="submit">Cari</button>
+        </form>
+
+        @if (!empty($keyword))
+            <p>Hasil pencarian untuk: <b>{{ $keyword }}</b> ({{ $bukus->count() }} buku)</p>
+        @endif
 
         <table>
             <thead>
@@ -51,7 +71,13 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5">Belum ada buku. Tambahkan dulu lewat <a href="{{ url('/perpus/katalog-api') }}">Katalog API</a>.</td>
+                    <td colspan="5">
+                        @if (!empty($keyword))
+                            Buku tidak ditemukan.
+                        @else
+                            Belum ada buku. Tambahkan dulu lewat <a href="{{ url('/perpus/katalog-api') }}">Katalog API</a>.
+                        @endif
+                    </td>
                 </tr>
                 @endforelse
             </tbody>

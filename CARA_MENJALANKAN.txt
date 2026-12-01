@@ -1,6 +1,6 @@
 =====================================================================
   CARA MENJALANKAN PROYEK GABUNGAN - PEMROGRAMAN WEB 2
-  (Semua latihan & tugas Pertemuan 13 - 17 dalam satu proyek)
+  (Semua latihan & tugas Pertemuan 13 - 19 dalam satu proyek)
 =====================================================================
 
 MENJALANKAN SERVER
