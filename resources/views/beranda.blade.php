@@ -19,11 +19,17 @@
         li { margin: 8px 0; font-size: 14px; }
         a { color: #2c3e50; }
         code { background: #f1f1f1; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+        .subjudul { color: #666; margin-top: -8px; margin-bottom: 22px; }
+        .card { border-top: 4px solid #ff2d20; transition: transform .15s; }
+        .card:hover { transform: translateY(-3px); }
+        footer { margin-top: 30px; padding: 15px 20px; background: #2c3e50; color: #ecf0f1; border-radius: 10px; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        footer a { color: #ecf0f1; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Pemrograman Web 2 — Kumpulan Latihan & Tugas</h1>
+        <p class="subjudul">Proyek Laravel gabungan Pertemuan 13 – 16 (MVC, Autentikasi, RESTful API, Testing & Debugging)</p>
 
         <div class="grid">
             <div class="card">
@@ -62,6 +68,11 @@
                 </ul>
             </div>
         </div>
+
+        <footer>
+            <span>Dibuat oleh <b>Gatan</b> — NIM 231011401832 — 07TPLP015 Teknik Informatika</span>
+            <span>Repositori: <a href="https://github.com/naiveexe/gatan-laravel" target="_blank">github.com/naiveexe/gatan-laravel</a></span>
+        </footer>
     </div>
 </body>
 </html>
