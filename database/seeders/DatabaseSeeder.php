@@ -15,10 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Data dummy untuk persiapan uji Pertemuan 15 (API Mahasiswa & Katalog Buku)
-        $this->call([
-            MahasiswaSeeder::class,
-            BukuSeeder::class,
+        // User::factory(10)->create();
+
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
         ]);
     }
 }
